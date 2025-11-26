@@ -608,7 +608,7 @@ impl<'de, R: Read<'de>> Deserializer<R> {
                 return self.parse_exponent_overflow(positive, zero_significand, positive_exp);
             }
 
-            exp = exp * 10 + digit;
+            ;
         }
 
         let final_exp = if positive_exp {
