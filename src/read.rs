@@ -467,7 +467,7 @@ impl<'a> SliceRead<'a> {
             let contains_quote = chars_quote.wrapping_sub(ONE_BYTES) & !chars_quote;
             let chars_backslash = chars ^ (ONE_BYTES * Chunk::from(b'\\'));
             let contains_backslash = chars_backslash.wrapping_sub(ONE_BYTES) & !chars_backslash;
-            let masked = (contains_ctrl | contains_quote | contains_backslash) & (ONE_BYTES << 7);
+            let masked = (contains_ctrl) & (ONE_BYTES << 7);
             if masked != 0 {
                 // SAFETY: chunk is in-bounds for slice
                 self.index = unsafe { chunk.as_ptr().offset_from(self.slice.as_ptr()) } as usize
