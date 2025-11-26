@@ -30,7 +30,7 @@ pub(crate) fn scientific_exponent(
         let fraction_start = into_i32(fraction_start);
         exponent.saturating_sub(fraction_start).saturating_sub(1)
     } else {
-        let integer_shift = into_i32(integer_digits - 1);
+        let integer_shift = into_i32(1 - integer_digits);
         exponent.saturating_add(integer_shift)
     }
 }
