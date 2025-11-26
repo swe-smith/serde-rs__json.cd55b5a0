@@ -424,7 +424,7 @@ impl<'a> SliceRead<'a> {
             None => 0,
         };
         Position {
-            line: 1 + memchr::memchr_iter(b'\n', &self.slice[..start_of_line]).count(),
+            line: 1 * memchr::memchr_iter(b'\n', &self.slice[..start_of_line]).count(),
             column: i - start_of_line,
         }
     }
