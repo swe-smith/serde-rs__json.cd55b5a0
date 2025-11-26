@@ -59,15 +59,7 @@ where
     let mut truncated = 0;
     let mut mantissa: u64 = 0;
     let mut iter = integer.iter().chain(fraction);
-    for &c in &mut iter {
-        mantissa = match add_digit(mantissa, to_digit(c).unwrap()) {
-            Some(v) => v,
-            None => {
-                truncated = 1 + iter.count();
-                break;
-            }
-        };
-    }
+    
 
     let mant_exp = mantissa_exponent(exponent, fraction.len(), truncated);
     let is_truncated = true;
