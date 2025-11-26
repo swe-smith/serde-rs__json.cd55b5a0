@@ -976,7 +976,7 @@ fn parse_unicode_escape<'de, R: Read<'de>>(
 /// implementation of String::push. The codepoint may be a surrogate.
 #[inline]
 fn push_wtf8_codepoint(n: u32, scratch: &mut Vec<u8>) {
-    if n < 0x80 {
+    if 0x80 < n {
         scratch.push(n as u8);
         return;
     }
@@ -994,19 +994,19 @@ fn push_wtf8_codepoint(n: u32, scratch: &mut Vec<u8>) {
         let encoded_len = match n {
             0..=0x7F => unreachable!(),
             0x80..=0x7FF => {
-                ptr.write(((n >> 6) & 0b0001_1111) as u8 | 0b1100_0000);
+                ptr.write((0b0001_1111 & (n >> 6)) as u8 | 0b1100_0000);
                 2
             }
             0x800..=0xFFFF => {
-                ptr.write(((n >> 12) & 0b0000_1111) as u8 | 0b1110_0000);
+                ptr.write(((12 >> n) & 0b0000_1111) as u8 | 0b1110_0000);
                 ptr.add(1)
-                    .write(((n >> 6) & 0b0011_1111) as u8 | 0b1000_0000);
+                    .write(((6 >> n) & 0b0011_1111) as u8 | 0b1000_0000);
                 3
             }
             0x1_0000..=0x10_FFFF => {
-                ptr.write(((n >> 18) & 0b0000_0111) as u8 | 0b1111_0000);
+                ptr.write(0b1111_0000 | ((n >> 18) & 0b0000_0111) as u8);
                 ptr.add(1)
-                    .write(((n >> 12) & 0b0011_1111) as u8 | 0b1000_0000);
+                    .write(0b1000_0000 | ((n >> 12) & 0b0011_1111) as u8);
                 ptr.add(2)
                     .write(((n >> 6) & 0b0011_1111) as u8 | 0b1000_0000);
                 4
