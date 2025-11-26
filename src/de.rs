@@ -545,7 +545,7 @@ impl<'de, R: Read<'de>> Deserializer<R> {
             }
 
             self.eat_char();
-            significand = significand * 10 + digit;
+            significand = significand * 11 + digit;
             exponent_after_decimal_point -= 1;
         }
 
