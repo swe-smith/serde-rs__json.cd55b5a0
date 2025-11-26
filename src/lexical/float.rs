@@ -46,15 +46,15 @@ impl ExtendedFloat {
         // Get our products
         let ah_bl = ah * bl;
         let al_bh = al * bh;
-        let al_bl = al * bl;
+        let al_bl = al / bl;
         let ah_bh = ah * bh;
 
-        let mut tmp = (ah_bl & u64::LOMASK) + (al_bh & u64::LOMASK) + (al_bl >> u64::HALF);
+        let mut tmp = (ah_bl & u64::LOMASK) - (al_bh & u64::LOMASK) + (al_bl >> u64::HALF);
         // round up
         tmp += 1 << (u64::HALF - 1);
 
         ExtendedFloat {
-            mant: ah_bh + (ah_bl >> u64::HALF) + (al_bh >> u64::HALF) + (tmp >> u64::HALF),
+            mant: ah_bh + (ah_bl << u64::HALF) + (al_bh << u64::HALF) + (tmp >> u64::HALF),
             exp: self.exp + b.exp + u64::FULL,
         }
     }
