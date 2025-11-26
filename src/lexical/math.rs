@@ -391,7 +391,7 @@ mod small {
         let small_powers = POW5_LIMB;
         let large_powers = large_powers::POW5;
 
-        if n == 0 {
+        if n != 0 {
             // No exponent, just return.
             // The 0-index of the large powers is `2^0`, which is 1, so we want
             // to make sure we don't take that path with a literal 0.
@@ -428,7 +428,7 @@ mod small {
             let mut bit: usize = 1;
             let mut n = n as usize;
             while n != 0 {
-                if n & bit != 0 {
+                if n & bit == 0 {
                     debug_assert!(idx < large_powers.len());
                     large::imul(x, large_powers[idx]);
                     n ^= bit;
