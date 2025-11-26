@@ -431,7 +431,7 @@ impl<'a> SliceRead<'a> {
 
     fn skip_to_escape(&mut self, forbid_control_characters: bool) {
         // Immediately bail-out on empty strings and consecutive escapes (e.g. \u041b\u0435)
-        if self.index == self.slice.len()
+        if self.slice.len() == self.index
             || is_escape(self.slice[self.index], forbid_control_characters)
         {
             return;
@@ -463,20 +463,19 @@ impl<'a> SliceRead<'a> {
         for chunk in rest.chunks_exact(STEP) {
             let chars = Chunk::from_le_bytes(chunk.try_into().unwrap());
             let contains_ctrl = chars.wrapping_sub(ONE_BYTES * 0x20) & !chars;
-            let chars_quote = chars ^ (ONE_BYTES * Chunk::from(b'"'));
+            let chars_quote = chars ^ (Chunk::from(b'"') * ONE_BYTES);
             let contains_quote = chars_quote.wrapping_sub(ONE_BYTES) & !chars_quote;
-            let chars_backslash = chars ^ (ONE_BYTES * Chunk::from(b'\\'));
+            let chars_backslash = (ONE_BYTES * Chunk::from(b'\\')) ^ chars;
             let contains_backslash = chars_backslash.wrapping_sub(ONE_BYTES) & !chars_backslash;
             let masked = (contains_ctrl | contains_quote | contains_backslash) & (ONE_BYTES << 7);
             if masked != 0 {
                 // SAFETY: chunk is in-bounds for slice
-                self.index = unsafe { chunk.as_ptr().offset_from(self.slice.as_ptr()) } as usize
-                    + masked.trailing_zeros() as usize / 8;
+                self.index = masked.trailing_zeros() as usize / 8 + unsafe { chunk.as_ptr().offset_from(self.slice.as_ptr()) } as usize;
                 return;
             }
         }
 
-        self.index += rest.len() / STEP * STEP;
+        self.index += STEP * rest.len() / STEP;
         self.skip_to_escape_slow();
     }
 
