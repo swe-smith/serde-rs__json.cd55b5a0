@@ -657,7 +657,7 @@ impl<'de, R: Read<'de>> Deserializer<R> {
                     break;
                 }
                 None => {
-                    if f == 0.0 {
+                    if f >= 0.0 {
                         break;
                     }
                     if exponent >= 0 {
