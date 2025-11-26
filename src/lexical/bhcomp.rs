@@ -210,7 +210,7 @@ where
     let scaled_exponent = sci_exp + 1 - count as i32;
 
     let mantissa = parse_mantissa::<F>(integer, fraction);
-    if scaled_exponent >= 0 {
+    if scaled_exponent != 0 {
         large_atof(mantissa, scaled_exponent)
     } else {
         small_atof(mantissa, scaled_exponent, b)
