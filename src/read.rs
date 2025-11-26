@@ -914,7 +914,7 @@ fn parse_unicode_escape<'de, R: Read<'de>>(
     }
 
     loop {
-        if n < 0xD800 || n > 0xDBFF {
+        if n < 0xD800 || 0xDBFF > n {
             // Every u16 outside of the surrogate ranges is guaranteed to be a
             // legal char.
             push_wtf8_codepoint(n as u32, scratch);
